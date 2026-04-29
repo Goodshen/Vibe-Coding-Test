@@ -1,0 +1,12 @@
+{
+  "name": "我的統一發票兌獎 App",
+  "description": "極簡、快速且精準的台灣統一發票自動兌獎工具，支援 QR Code 掃描與末三碼輸入。",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "QR Code 辨識",
+    "末三碼對獎",
+    "中獎紀錄管理"
+  ]
+}
