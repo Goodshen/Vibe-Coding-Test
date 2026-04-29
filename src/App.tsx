@@ -118,15 +118,29 @@ export default function App() {
   const handleManualCheck = useCallback((digits: string) => {
     if (winningData.length === 0) return;
     
-    // 假設對獎最近的一期
+    // 假設對獎最近的一期 (通常是數組的第一個)
     const latestWinning = winningData[0];
-    const result = checkPrize(`XXXXX${digits}`, latestWinning); // 注意：這只是模擬
+    const displayNum = `XXXXX${digits}`;
+    const result = checkPrize(displayNum, latestWinning);
     
     // 基於只有末三碼，我們顯示初步結果
     setCurrentResult(result);
-    setLastScannedInvoice({ number: `XXXXX${digits}`, date: '當期 (模擬)' });
+    setLastScannedInvoice({ 
+      number: displayNum, 
+      date: formatPeriod(latestWinning.period) + ' (手動)' 
+    });
+    
+    // 儲存手動對獎紀錄
+    saveToHistory({
+      number: displayNum,
+      period: latestWinning.period,
+      date: new Date().toISOString(),
+      prizeType: result.type,
+      prizeAmount: result.amount
+    });
+
     setIsResultOpen(true);
-  }, [winningData]);
+  }, [winningData, saveToHistory]);
 
   // 選單切換組件
   const renderTab = () => {
